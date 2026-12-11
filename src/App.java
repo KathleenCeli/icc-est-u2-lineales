@@ -1,5 +1,7 @@
+import lineales.StackEjemplos;
+
 public class App {
     public static void main(String[] args) throws Exception {
-      hdosuvbo<sdb  
+       StackEjemplos ejemplo1 = new StackEjemplos();
     }
 }
