@@ -1,50 +1,54 @@
-package lineales;
+package stacks;
 
 import java.util.Stack;
 
 import modelo.Persona;
 
-public class StackEjemplos {
-    public StackEjemplos() {
+public class StacksEjemplos {
+
+    public StacksEjemplos() {
         runEjemplo1();
         runEjemplo2();
         runEjemplo3();
-        System.out.println("Validador: " + runEjemplo4());    }
+        System.out.println("Validador: " + runEjemplo4());  
+    }
     
     private boolean runEjemplo4() {
-        System.out.println("\nEjemplo 4: Validador");
-        String c = "(()[]";
-        //Crea una pila
-        Stack<Character> s = new Stack<>();
+    System.out.println("\nEjemplo 4: Validador");
+    String c = "(()[]";
+    //Crea una pila
+    Stack<Character> s = new Stack<>();
 
-        //Recorre la cadena de caracteres
-        for (char ch : c.toCharArray()) {
-            //verifica que sea un caracter de apertura
-            if (ch == '(' || ch == '[' || ch == '{') {
-                //lo agrega a la pila
-                s.push(ch);
-                //verifica que sea un caracter de cierre
-            } else if (ch == ')' || ch == ']' || ch == '}') {
-                //verifica que la pila no esté vacía, si llegó a un cierre sin tener una apertura previa
-                if (s.isEmpty()) {
-                    //Retorna false inmediatamente porque la expresión es inválida
-                    return false;
-                }
-                //Saca el último caracter de apertura de la pila
-                char u = s.pop();
-                //Verifica que el caracter de apertura y cierre sean del mismo tipo
-                if (esMismoTipo(u, ch)) {
-                    //Si son del mismo tipo, continúa con la siguiente iteración
-                    continue;
-                    //Si no son del mismo tipo, retorna false porque la expresión es inválida
-                } else {
-                    return false;
-                }
+    //Recorre la cadena de caracteres
+    for (char ch : c.toCharArray()) { //convierte el string en un arreglo de caracteres 
+        //verifica que sea un caracter de apertura
+        if (ch == '(' || ch == '[' || ch == '{') {
+            //lo agrega a la pila
+            s.push(ch);
+            //verifica que sea un caracter de cierre
+        } else if (ch == ')' || ch == ']' || ch == '}') {
+            //verifica que la pila no esté vacía, si llegó a un cierre sin tener una apertura previa
+
+            if (s.isEmpty()) { //metodo de las colecciones de java, verifica si la pila está vacía, devuelve true si está vacía y false si no lo está
+                
+                //Retorna false inmediatamente porque la expresión es inválida
+                return false;
+            }
+            //Saca el último caracter de apertura de la pila
+            char u = s.pop();
+            //Verifica que el caracter de apertura y cierre sean del mismo tipo
+            if (esMismoTipo(u, ch)) {
+                //Si son del mismo tipo, continúa con la siguiente iteración
+                continue;
+                //Si no son del mismo tipo, retorna false porque la expresión es inválida
+            } else {
+                return false;
             }
         }
-        //Si la pila está vacía, significa que todos los caracteres de apertura tienen su correspondiente cierre
-        return s.isEmpty();
-        
+    }
+    //Si la pila está vacía, significa que todos los caracteres de apertura tienen su correspondiente cierre
+    return s.isEmpty();
+    
     }
 
     private boolean esMismoTipo(char apertura, char cierre) {
