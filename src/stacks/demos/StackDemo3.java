@@ -11,10 +11,10 @@ public class StackDemo3 {
         }
 
         Deque<Integer> pila = new ArrayDeque<>();
-        for (String elemento : expresion.strip().split("\\s+")) {
+        for (String elemento : expresion.strip().split("\\s+")) { //divide la expresión en tokens usando espacios como delimitadores
             if (!elemento.equals("+") && !elemento.equals("-")
                     && !elemento.equals("*") && !elemento.equals("/")) {
-                pila.push(Integer.parseInt(elemento));
+                pila.push(Integer.parseInt(elemento)); //si el token no es un operador, se asume que es un número y se convierte a entero
                 continue;
             }
 
@@ -26,7 +26,7 @@ public class StackDemo3 {
             int izquierdo = pila.pop();
             int resultado;
 
-            switch (elemento) {
+            switch (elemento) { //remplaza if para reducir la complejidad ciclomática y mejorar la legibilidad
                 case "+":
                     resultado = izquierdo + derecho;
                     break;

@@ -6,13 +6,13 @@ import java.util.Deque;
 public class StackDemo2 {
 
     private static String invertirPalabras(String texto) {
-        String limpio = texto.strip();
+        String limpio = texto.strip();//quitar espacios al inicio y al final
         if (limpio.isEmpty()) {
             return "";
         }
 
         Deque<String> pila = new ArrayDeque<>();
-        for (String palabra : limpio.split("\\s+")) {
+        for (String palabra : limpio.split("\\s+")) { //divide el texto en palabras usando espacios como delimitadores
             pila.push(palabra);
         }
 
@@ -32,8 +32,9 @@ public class StackDemo2 {
             String[] entradas = {
                 "Java usa pilas",
                 "uno dos tres",
-                "uno dos",
+                " uno   dos ",
                 "Java",
+                "",
                 "   "
             };
 
